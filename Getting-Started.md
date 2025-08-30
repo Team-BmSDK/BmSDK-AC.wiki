@@ -1,5 +1,3 @@
-# Getting Started
-
 Welcome to BmSDK! This guide will help you get up and running, whether you're a user looking to install script mods or a developer wanting to contribute to the project.
 
 ## 🚀 For Users (Installing Script Mods)
