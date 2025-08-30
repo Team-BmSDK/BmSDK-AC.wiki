@@ -9,7 +9,7 @@ If you just want to run script mods in Batman: Arkham City, follow these simple 
 - .NET 8 SDK from [https://dotnet.microsoft.com/download](https://dotnet.microsoft.com/download)
 
 ### Installation
-1. Download the latest release from the [releases page](../../releases/latest)
+1. Download the latest release from the [releases page](../releases/latest)
 2. Extract the .zip file 
 3. Copy both `Binaries` and `BmGame` folders to your game directory
    - Default location: `C:\Program Files\Epic Games\BatmanArkhamCity`
