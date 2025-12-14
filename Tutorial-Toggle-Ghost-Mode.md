@@ -26,7 +26,7 @@ using BmSDK.Framework;
 
 public class GhostModeToggle : Script
 {
-    public override void OnInit()
+    public override void Main()
     {
         Log("Ghost Mode Toggle script loaded! Press F2 to toggle ghost mode.");
     }
@@ -42,14 +42,14 @@ using BmSDK.Framework;
 
 public class GhostModeToggle : Script
 {
-    public override void OnInit()
+    public override void Main()
     {
         Log("Ghost Mode Toggle script loaded! Press F2 to toggle ghost mode.");
     }
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F2)
+        if (key == Keys.F2)
         {
             // Toggle ghost mode
             Game.GetCheatManager().Ghost();
@@ -72,14 +72,14 @@ public class GhostModeToggle : Script
 {
     private bool isGhostMode = false;
 
-    public override void OnInit()
+    public override void Main()
     {
         Log("Ghost Mode Toggle script loaded! Press F2 to toggle ghost mode.");
     }
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F2)
+        if (key == Keys.F2)
         {
             // Toggle the state
             isGhostMode = !isGhostMode;
@@ -112,14 +112,14 @@ public class GhostModeToggle : Script
 {
     private bool isGhostMode = false;
 
-    public override void OnInit()
+    public override void Main()
     {
         Log("Ghost Mode Toggle script loaded! Press F2 to toggle ghost mode.");
     }
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F2)
+        if (key == Keys.F2)
         {
             // Toggle the state
             isGhostMode = !isGhostMode;
@@ -149,14 +149,14 @@ public class GhostModeToggle : Script
 {
     private bool isGhostMode = false;
 
-    public override void OnInit()
+    public override void Main()
     {
         Log("Ghost Mode Toggle script loaded! Press F2 to toggle ghost mode.");
     }
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F2)
+        if (key == Keys.F2)
         {
             // Toggle the state
             isGhostMode = !isGhostMode;
@@ -199,16 +199,16 @@ The `isGhostMode` variable only tracks what your script thinks the state is. If 
 ## Variations and Extensions
 
 ### Use a different key
-Change `ConsoleKey.F2` to any other key:
+Change `Keys.F2` to any other key:
 ```csharp
-if (key == ConsoleKey.G)  // Use G key instead
+if (key == Keys.G)  // Use G key instead
 ```
 
 ### Prevent toggling during certain conditions
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F2)
+    if (key == Keys.F2)
     {
         var player = Game.GetPlayerPawn();
 
@@ -236,9 +236,9 @@ public class TimedGhostMode : Script
     private float ghostTimer = 0f;
     private const float GHOST_DURATION = 5.0f; // 5 seconds
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F2 && !isGhostMode)
+        if (key == Keys.F2 && !isGhostMode)
         {
             isGhostMode = true;
             ghostTimer = 0f;

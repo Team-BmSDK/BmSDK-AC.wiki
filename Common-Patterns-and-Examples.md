@@ -153,9 +153,9 @@ public class CountdownScript : Script
         }
     }
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F5)
+        if (key == Keys.F5)
         {
             // Reset timer
             timeRemaining = 60.0f;
@@ -172,9 +172,9 @@ public class DelayedActionScript : Script
 {
     private float? actionTime = null;
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F6)
+        if (key == Keys.F6)
         {
             // Schedule action for 3 seconds from now
             actionTime = Game.GetWorldInfo().TimeSeconds + 3.0f;
@@ -364,16 +364,16 @@ public class MultiKeyScript : Script
 {
     private bool isCtrlPressed = false;
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
         // Track modifier keys
-        if (key == ConsoleKey.LeftCtrl || key == ConsoleKey.RightCtrl)
+        if (key == Keys.LeftCtrl || key == Keys.RightCtrl)
         {
             isCtrlPressed = true;
         }
 
         // Ctrl + T combination
-        if (isCtrlPressed && key == ConsoleKey.T)
+        if (isCtrlPressed && key == Keys.T)
         {
             Log("Ctrl+T pressed!");
         }
@@ -465,9 +465,9 @@ public class EffectManagerScript : Script
 {
     private List<Effect> activeEffects = new List<Effect>();
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F7)
+        if (key == Keys.F7)
         {
             var effect = new SpeedBoostEffect();
             effect.Start();
@@ -509,20 +509,20 @@ public class StateMachineScript : Script
 {
     private PlayerState currentState = PlayerState.Normal;
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
         switch (key)
         {
-            case ConsoleKey.F1:
+            case Keys.F1:
                 SetState(PlayerState.Flying);
                 break;
-            case ConsoleKey.F2:
+            case Keys.F2:
                 SetState(PlayerState.Ghost);
                 break;
-            case ConsoleKey.F3:
+            case Keys.F3:
                 SetState(PlayerState.GodMode);
                 break;
-            case ConsoleKey.F4:
+            case Keys.F4:
                 SetState(PlayerState.Normal);
                 break;
         }

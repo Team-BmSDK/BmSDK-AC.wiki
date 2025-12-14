@@ -51,7 +51,7 @@ public class CharacterSwitcher : Script
         new RPlayerController.FPlayableCharacterItem { BaseId = -1, Name = "BruceWayne" }
     };
 
-    public override void OnInit()
+    public override void Main()
     {
         Log("Character Switcher loaded! Press F3 to switch characters.");
     }
@@ -83,7 +83,7 @@ public class CharacterSwitcher : Script
         new RPlayerController.FPlayableCharacterItem { BaseId = -1, Name = "BruceWayne" }
     };
 
-    public override void OnInit()
+    public override void Main()
     {
         Log("Character Switcher loaded! Press F3 to switch characters.");
     }
@@ -149,9 +149,9 @@ public class CharacterSwitcher : Script
 Finally, add keyboard input to trigger the character switch:
 
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F3)
+    if (key == Keys.F3)
     {
         // Cycle to next character
         currentCharacterIndex = (currentCharacterIndex + 1) % characters.Length;
@@ -188,15 +188,15 @@ public class CharacterSwitcher : Script
         new RPlayerController.FPlayableCharacterItem { BaseId = -1, Name = "BruceWayne" }
     };
 
-    public override void OnInit()
+    public override void Main()
     {
         Log("Character Switcher loaded! Press F3 to switch characters.");
         Log($"Available characters: {characters.Length}");
     }
 
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F3)
+        if (key == Keys.F3)
         {
             // Cycle to next character
             currentCharacterIndex = (currentCharacterIndex + 1) % characters.Length;
@@ -329,9 +329,9 @@ Some characters may only be available if you have the corresponding DLC installe
 
 ### Switch to a Specific Character
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F3)
+    if (key == Keys.F3)
     {
         // Always switch to Catwoman
         var catwoman = new RPlayerController.FPlayableCharacterItem
@@ -346,9 +346,9 @@ public override void OnKeyDown(ConsoleKey key)
 
 ### Random Character Selection
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F3)
+    if (key == Keys.F3)
     {
         // Switch to a random character
         var random = new Random();
@@ -360,9 +360,9 @@ public override void OnKeyDown(ConsoleKey key)
 
 ### Display Current Character Name
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F4)
+    if (key == Keys.F4)
     {
         var currentCharacter = characters[currentCharacterIndex];
         Game.GetConsole().ConsoleCommand($"say Current: {currentCharacter.Name}");

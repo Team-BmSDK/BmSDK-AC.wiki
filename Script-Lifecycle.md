@@ -6,25 +6,27 @@ This page explains the lifecycle of a BmSDK script, including when each method i
 
 Every BmSDK script inherits from the `Script` base class and can override several lifecycle methods:
 
-1. **OnInit()** - Called once when the script is first loaded
-2. **OnTick()** - Called every frame while the game is running
-3. **OnKeyDown(ConsoleKey key)** - Called when a key is pressed
+1. **Main()** - Called once when the engine first becomes ready
+2. **OnEnterMenu()** - Called when loading into the main menu
+3. **OnEnterGame()** - Called when loading into a game world
+4. **OnTick()** - Called every frame while the game is running
+5. **OnKeyDown(Keys key)** - Called when a key is pressed
 
 ## Lifecycle Methods
 
-### OnInit()
+### Main()
 
-**When it's called**: Once, when your script is first loaded (typically when the game starts).
+**When it's called**: Once, when the engine first becomes ready. This is the script entry point.
 
 **Use cases**:
 - Initialize variables
-- Set up initial state
+- Set up initial state that doesn't need access to the game world
 - Display welcome messages
 - Perform one-time setup
 
 **Example**:
 ```csharp
-public override void OnInit()
+public override void Main()
 {
     Log("MyScript initialized!");
     // Initialize variables
@@ -34,10 +36,57 @@ public override void OnInit()
 ```
 
 **Important notes**:
-- This is called **before** the game world is fully loaded
-- Some game objects may not be available yet
-- Avoid accessing player pawns or world objects here if possible
-- This is NOT called every time you load a save file
+- This is called early, before game worlds are loaded
+- The game world, player pawn, and related objects are NOT available here
+- This is called only once per game launch, not per level load
+
+### OnEnterMenu()
+
+**When it's called**: When you first load into the main menu, after all actors have begun play.
+
+**Use cases**:
+- Perform setup specific to the main menu
+- Initialize menu-related state
+- Display messages when returning to menu
+
+**Example**:
+```csharp
+public override void OnEnterMenu()
+{
+    Log("Entered main menu!");
+    // Menu-specific initialization
+}
+```
+
+**Important notes**:
+- This is called AFTER actors have begun play, so menu objects are available
+- Called each time you return to the main menu from gameplay
+
+### OnEnterGame()
+
+**When it's called**: Every time you load into a new world (level), after all actors have begun play.
+
+**Use cases**:
+- Initialize level-specific state
+- Spawn custom actors
+- Set up gameplay modifications
+- Log level information
+
+**Example**:
+```csharp
+public override void OnEnterGame()
+{
+    Log("Entered game world!");
+    var player = Game.GetPlayerPawn();
+    Log($"Player spawned at: {player.Location}");
+}
+```
+
+**Important notes**:
+- This is called AFTER all actors have begun play, so the player pawn and world objects are available
+- Called each time you load a save or start a new game
+- Does NOT get called when levels are streamed in dynamically
+- This is the right place to access the player pawn for initial setup
 
 ### OnTick()
 
@@ -94,7 +143,7 @@ public override void OnTick()
 }
 ```
 
-### OnKeyDown(ConsoleKey key)
+### OnKeyDown(Keys key)
 
 **When it's called**: Whenever a keyboard key is pressed.
 
@@ -106,9 +155,11 @@ public override void OnTick()
 
 **Example**:
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+using BmSDK.Framework;
+
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F5)
+    if (key == Keys.F5)
     {
         Log("F5 was pressed!");
         Game.GetCheatManager().Ghost();
@@ -116,31 +167,34 @@ public override void OnKeyDown(ConsoleKey key)
 }
 ```
 
-**Available keys**: You can use any key from the `ConsoleKey` enum:
-- Function keys: `ConsoleKey.F1` through `ConsoleKey.F12`
-- Letters: `ConsoleKey.A` through `ConsoleKey.Z`
-- Numbers: `ConsoleKey.D0` through `ConsoleKey.D9`
-- Numpad: `ConsoleKey.NumPad0` through `ConsoleKey.NumPad9`
-- Special keys: `ConsoleKey.Spacebar`, `ConsoleKey.Enter`, `ConsoleKey.Escape`, etc.
+**Available keys**: You can use any key from the `Keys` enum:
+- Function keys: `Keys.F1` through `Keys.F12`
+- Letters: `Keys.A` through `Keys.Z`
+- Numbers: `Keys.D0` through `Keys.D9`
+- Numpad: `Keys.NumPad0` through `Keys.NumPad9`
+- Special keys: `Keys.Space`, `Keys.Enter`, `Keys.Escape`, etc.
+- Mouse buttons: `Keys.LButton`, `Keys.RButton`, `Keys.MButton`
 
 **Important notes**:
 - Key presses are detected globally, even when the game is paused or in menus
 - There's no `OnKeyUp()` method to detect key releases
-- Modifier keys (Ctrl, Shift, Alt) can be detected but require manual tracking
+- Modifier keys (Shift, Ctrl, Alt) can be detected via the Keys enum
 
 **Multiple key handling**:
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+using BmSDK.Framework;
+
+public override void OnKeyDown(Keys key)
 {
     switch (key)
     {
-        case ConsoleKey.F1:
+        case Keys.F1:
             Log("F1 pressed");
             break;
-        case ConsoleKey.F2:
+        case Keys.F2:
             Log("F2 pressed");
             break;
-        case ConsoleKey.G:
+        case Keys.G:
             Game.GetCheatManager().God();
             break;
     }
@@ -149,7 +203,7 @@ public override void OnKeyDown(ConsoleKey key)
 
 ## Complete Lifecycle Example
 
-Here's a script that demonstrates all three lifecycle methods working together:
+Here's a script that demonstrates all lifecycle methods working together:
 
 ```csharp
 using BmSDK.Framework;
@@ -161,17 +215,33 @@ public class LifecycleDemo : Script
     private int tickCount = 0;
     private bool isFeatureEnabled = false;
 
-    // Called once on script load
-    public override void OnInit()
+    // Called once when engine becomes ready
+    public override void Main()
     {
         Log("=== LifecycleDemo Script Loaded ===");
-        Log("Press F5 to toggle the feature");
-        Log("Press F6 to display stats");
+        Log("This is Main() - called once at startup");
 
         // Initialize variables
         timer = 0f;
         tickCount = 0;
         isFeatureEnabled = false;
+    }
+
+    // Called when entering main menu
+    public override void OnEnterMenu()
+    {
+        Log("=== Entered Main Menu ===");
+    }
+
+    // Called when entering a game world
+    public override void OnEnterGame()
+    {
+        Log("=== Entered Game World ===");
+        Log("Press F5 to toggle the feature");
+        Log("Press F6 to display stats");
+
+        var player = Game.GetPlayerPawn();
+        Log($"Player spawned at: {player.Location}");
     }
 
     // Called every frame
@@ -194,15 +264,15 @@ public class LifecycleDemo : Script
     }
 
     // Called when a key is pressed
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F5)
+        if (key == Keys.F5)
         {
             // Toggle the feature
             isFeatureEnabled = !isFeatureEnabled;
             Log($"Feature is now: {(isFeatureEnabled ? "ENABLED" : "DISABLED")}");
         }
-        else if (key == ConsoleKey.F6)
+        else if (key == Keys.F6)
         {
             // Display stats
             Log($"Total ticks since start: {tickCount}");
@@ -216,12 +286,14 @@ public class LifecycleDemo : Script
 
 When the game starts:
 
-1. **Script is loaded** → Constructor is called (if you have one)
-2. **OnInit() is called** → Perform one-time initialization
-3. **Game loop begins**:
-   - OnTick() is called every frame
-   - OnKeyDown() is called when keys are pressed
-4. **Game continues** → OnTick() and OnKeyDown() continue to be called
+1. **Game launches** → `Main()` is called once
+2. **Main menu loads** → `OnEnterMenu()` is called
+3. **You start/load a game** → `OnEnterGame()` is called
+4. **Game loop begins**:
+   - `OnTick()` is called every frame
+   - `OnKeyDown()` is called when keys are pressed
+5. **You return to menu** → `OnEnterMenu()` is called again
+6. **You load a different save** → `OnEnterGame()` is called again
 
 ## Frame-Rate Independent Timing
 
@@ -257,15 +329,19 @@ public override void OnTick()
 
 Different game objects become available at different times:
 
-### Always Available (even in OnInit)
+### Available in Main()
 - `Game.GetEngine()`
 - `Game.GetConsole()`
 
-### Available After Game Starts (use in OnTick, not OnInit)
+### Available in OnEnterMenu() and OnEnterGame()
 - `Game.GetWorldInfo()`
 - `Game.GetPlayerController()`
 - `Game.GetPlayerPawn()`
 - `Game.GetGameInfo()`
+- All level actors
+
+### Available in OnTick() (with exceptions)
+- Generally same as OnEnterGame(), but player may not exist in certain states (loading, menus, cutscenes)
 
 **Safe access pattern**:
 ```csharp
@@ -286,18 +362,28 @@ public override void OnTick()
 
 ## Best Practices
 
-### 1. Initialize in OnInit()
+### 1. Use Main() for Basic Setup
 ```csharp
-public override void OnInit()
+public override void Main()
 {
-    // Set up initial state
+    // Set up initial state that doesn't need game world
     myTimer = 0f;
     myList = new List<string>();
     Log("Script ready!");
 }
 ```
 
-### 2. Use Timers in OnTick()
+### 2. Use OnEnterGame() for World-Dependent Setup
+```csharp
+public override void OnEnterGame()
+{
+    // Now safe to access player and world
+    var player = Game.GetPlayerPawn();
+    initialPosition = player.Location;
+}
+```
+
+### 3. Use Timers in OnTick()
 ```csharp
 private float timer = 0f;
 
@@ -313,18 +399,20 @@ public override void OnTick()
 }
 ```
 
-### 3. Handle Input in OnKeyDown()
+### 4. Handle Input in OnKeyDown()
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+using BmSDK.Framework;
+
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F7)
+    if (key == Keys.F7)
     {
         // Respond to F7 press
     }
 }
 ```
 
-### 4. Keep OnTick() Fast
+### 5. Keep OnTick() Fast
 ```csharp
 // BAD - Too slow for OnTick()
 public override void OnTick()
@@ -348,76 +436,46 @@ public override void OnTick()
 }
 ```
 
-### 5. Avoid Accessing Game Objects in OnInit()
+### 6. Don't Access Game Objects in Main()
 ```csharp
-// BAD - Player might not exist yet
-public override void OnInit()
+// BAD - Player doesn't exist yet
+public override void Main()
 {
-    var player = Game.GetPlayerPawn(); // May throw exception!
+    var player = Game.GetPlayerPawn(); // Will throw exception!
 }
 
-// GOOD - Wait for first tick
-private bool initialized = false;
-
-public override void OnTick()
+// GOOD - Wait for OnEnterGame()
+public override void OnEnterGame()
 {
-    if (!initialized)
-    {
-        try
-        {
-            var player = Game.GetPlayerPawn();
-            // Now safe to use player
-            initialized = true;
-        }
-        catch
-        {
-            // Not ready yet, try again next frame
-            return;
-        }
-    }
-
-    // Normal tick logic...
+    var player = Game.GetPlayerPawn(); // Now safe!
+    Log($"Player is at: {player.Location}");
 }
 ```
 
 ## Common Patterns
 
-### Delayed Initialization
+### Per-Level Initialization
 ```csharp
-private bool initialized = false;
-
-public override void OnTick()
+public override void OnEnterGame()
 {
-    if (!initialized)
-    {
-        try
-        {
-            // Try to access game objects
-            var player = Game.GetPlayerPawn();
-            var worldInfo = Game.GetWorldInfo();
+    Log("New level loaded, setting up...");
+    var player = Game.GetPlayerPawn();
 
-            // If we got here, everything is ready
-            Log("Game world is ready!");
-            initialized = true;
-        }
-        catch
-        {
-            // Not ready yet, try again next frame
-            return;
-        }
-    }
-
-    // Normal update logic goes here
+    // Spawn custom actors
+    // Set initial state
+    // etc.
 }
 ```
 
 ### Toggle with Key
 ```csharp
+using BmSDK.Framework;
+
 private bool featureEnabled = false;
 
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F8)
+    if (key == Keys.F8)
     {
         featureEnabled = !featureEnabled;
         Log($"Feature: {(featureEnabled ? "ON" : "OFF")}");
@@ -435,6 +493,8 @@ public override void OnTick()
 
 ### Cooldown Timer
 ```csharp
+using BmSDK.Framework;
+
 private float cooldown = 0f;
 
 public override void OnTick()
@@ -445,9 +505,9 @@ public override void OnTick()
     }
 }
 
-public override void OnKeyDown(ConsoleKey key)
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F9)
+    if (key == Keys.F9)
     {
         if (cooldown <= 0f)
         {

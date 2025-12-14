@@ -19,7 +19,7 @@ using BmSDK.Framework;
 
 public class MyFirstScript : Script
 {
-    public override void OnInit()
+    public override void Main()
     {
         Log("Hello from BmSDK!");
     }
@@ -37,13 +37,33 @@ public class MyFirstScript : Script
 
 Your script can override these methods to hook into the game:
 
-### OnInit()
-Called once when your script is first loaded (when the game starts).
+### Main()
+Called once when the engine first becomes ready. This is the entry point for your script.
 
 ```csharp
-public override void OnInit()
+public override void Main()
 {
     Log("Script initialized!");
+}
+```
+
+### OnEnterMenu()
+Called when you first load into the main menu, after all actors have begun play.
+
+```csharp
+public override void OnEnterMenu()
+{
+    Log("Entered main menu!");
+}
+```
+
+### OnEnterGame()
+Called every time you load into a new world, after all actors have begun play. Does not get called when levels are streamed in dynamically.
+
+```csharp
+public override void OnEnterGame()
+{
+    Log("Entered game world!");
 }
 ```
 
@@ -58,13 +78,14 @@ public override void OnTick()
 }
 ```
 
-### OnKeyDown(ConsoleKey key)
+### OnKeyDown(Keys key)
 Called whenever a key is pressed.
 
 ```csharp
-public override void OnKeyDown(ConsoleKey key)
+
+public override void OnKeyDown(Keys key)
 {
-    if (key == ConsoleKey.F1)
+    if (key == Keys.F1)
     {
         Log("F1 was pressed!");
     }
@@ -103,9 +124,9 @@ using BmSDK.Framework;
 
 public class MessageScript : Script
 {
-    public override void OnKeyDown(ConsoleKey key)
+    public override void OnKeyDown(Keys key)
     {
-        if (key == ConsoleKey.F5)
+        if (key == Keys.F5)
         {
             Log("You pressed F5!");
 
