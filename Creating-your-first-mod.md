@@ -1,3 +1,5 @@
+This guide walks you through setting up your BmSDK project, creating your first script file, and adding basic gameplay logic step by step. You will also learn about some of the most important API calls. Lastly, we'll give you some resources to deepen your knowledge.
+
 ## Requirements
 This tutorial expects you to have the [latest BmSDK version](https://github.com/etkramer/BmSDK/releases/latest). We also assume that your development environment is already set up. If you haven't done that yet, follow the guide posted on the [README](https://github.com/etkramer/BmSDK?tab=readme-ov-file#%EF%B8%8F-setting-up-for-mod-development). Also having some basic understanding of C#, Java or any other similar language would be helpful but isn't necessary.
 
