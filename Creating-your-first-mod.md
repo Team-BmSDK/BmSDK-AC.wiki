@@ -72,5 +72,8 @@ Next we spawn Joker using `Game.SpawnCharacter()`. The first type it expects is 
 
 Lastly, I just set a property in the newly created Pawn to give them armor.
 
+## Step 4: Test your mod
+Press **F5** in Visual Studio to launch the game and test your mod. After the game launches, you should see the log message in the bottom right panel in the IDE. If you enter the story mode and press J, a Joker should spawn at Batman's location.
+
 ## The End?
 There is still a lot to learn about the BmSDK. The [Game utility class](https://github.com/etkramer/BmSDK/blob/main/src/BmSDK/Framework/Game.cs) is a good overview of BmSDK's capabilities. There are also usage examples in the [DemoScript.cs](https://github.com/etkramer/BmSDK/blob/main/bin/BmGame/Scripts/DemoScript.cs). [IceMage's Chaos Mod](https://github.com/TheIceMage/BatmanAC-CHAOS) is also a good resource to see all of the shenanigans that are possible. However, most of the workflow is throwing things at the wall and seeing what sticks. That's because many of the game internal methods don't work or have side effects. [UE Explorer](https://github.com/UE-Explorer/UE-Explorer) is an important tool to understanding the game's quirks. You can also join the [Arkham Workshop](https://discord.com/invite/arkhamworkshop) to discuss the BmSDK and ask for help.
