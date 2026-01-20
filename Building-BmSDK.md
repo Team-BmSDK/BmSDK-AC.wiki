@@ -7,8 +7,6 @@ Similar to developing mods with BmSDK, you will need [Visual Studio 2026](https:
 - **.NET Desktop development**
 - **Desktop development with C++**
 
-You will also need the "**.NET 8 Runtime (Long Term Support)**" which you can get from the _Individual components_ tab.
-
 ## Step 1: Getting the source code
 You can get the sources by cloning the repo (or your fork): `git clone https://github.com/etkramer/BmSDK.git`. If you don't want to use Git, get the [ZIP file](https://github.com/etkramer/BmSDK/archive/refs/heads/main.zip) from GitHub and extract it in you target development folder.
 
@@ -34,3 +32,5 @@ After all these steps you should now have built the entirety of BmSDK from sourc
 - BmSDK: `bin\Binaries\Win32\sdk`
 - Script development environment: `bin\BmGame\ScriptsDev`
 - Scripts directory with example: `bin\BmGame\Scripts`
+
+You can create a release build by running the `Build.ps1` script.
