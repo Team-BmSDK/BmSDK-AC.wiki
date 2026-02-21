@@ -1,6 +1,6 @@
-In script modding, you often want to **override in-game behavior** instead of adding your own code at specific entry points. This is what BmSDK's redirect API is for. It allows scripts to detour UFunctions, add custom behavior and optionally call the base implementation.
+In script modding, you often want to **override in-game behavior** rather than add code at specific entry points. This is what BmSDK's redirect API is for. It allows scripts to detour UFunctions, add custom behavior, and optionally call the base implementation.
 
-We differentiate between two types of redirects: **Global** and **local** (sometimes called conditional). Global redirects apply globally and unconditionally to _all objects of a specific in-game type_. Local redirects are _specific to a ScriptComponent_. If the component is attached to an Actor, the detour will apply; otherwise, the default behavior will run.
+We differentiate between two types of redirects: **global** and **local** (sometimes called conditional). Global redirects apply globally and unconditionally to _all objects of a specific in-game type_. Local redirects are _specific to a ScriptComponent_. If the component is attached to an Actor, the detour will apply; otherwise, the default behavior will run.
 
 ## Global redirectors
 You can define global redirects using two methods: The `RedirectAttribute` and `Game.SetFunctionRedirect()`. We recommend defaulting to the RedirectAttribute because it requires less boilerplate code and lets BmSDK manage the registration and updating on script reload for you.
@@ -56,23 +56,23 @@ public class RedirectTestScript : Script
 ```
 You could replace the delegate with a lambda:
 ```csharp
-// script definition ...
-
-public override void Main()
-{
-    Game.SetFunctionRedirect(
-        typeof(RGameRI),
-        nameof(RGameRI.GetDifficulty),
-        (RGameRI self) =>
+// In Main()
+Game.SetFunctionRedirect(
+    typeof(RGameRI),
+    nameof(RGameRI.GetDifficulty),
+    // Lambda/anonymous function
+    (RGameRI self) =>
+    {
+        if (Game.GetGameInfo().bStoryDLC)
         {
-            if (Game.GetGameInfo().bStoryDLC)
-            {
-                return (int)RPersistentOptions.DifficultyLevels.Difficulty_Hard;
-            }
-
-            return self.GetDifficulty();
-        });
+            return (int)RPersistentOptions.DifficultyLevels.Difficulty_Hard;
+        }
+        return self.GetDifficulty();
+    });
 }
 
 // OnLoad override...
 ```
+
+### Similarities and differences between both
+Both the `RedirectAttribute` `Game.`
