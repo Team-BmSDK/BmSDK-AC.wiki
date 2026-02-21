@@ -44,12 +44,12 @@ Note that this can kill performance if the component targets a very common type 
 To manually work with ScriptComponents, you can use `HasScriptComponent()`, `AttachScriptComponent()`, `GetScriptComponent()`, and `DetachScriptComponent()` on Actor. It's recommended to use the generic functions. For example:
 ```csharp
 // Toggle ExampleComponent
-if (Owner.HasScriptComponent<ExampleComponent>())
+if (actor.HasScriptComponent<ExampleComponent>())
 {
-    Owner.DetachScriptComponent<ExampleComponent>();
+    actor.DetachScriptComponent<ExampleComponent>();
 }
 else
 {
-    Owner.AttachScriptComponent<ExampleComponent>();
+    actor.AttachScriptComponent<ExampleComponent>();
 }
 ```
