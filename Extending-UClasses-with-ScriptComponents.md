@@ -1,4 +1,4 @@
-In script modding, you often want to extend existing in-game classes. You can do this using BmSDK's `ScriptComponent` API. These are similar to the game's built-in ActorComponents but allow for scripts to add their own custom behavior. Those work very similarly to actually "dynamically" extending the UClasses. The workflow is as follows: You extend ScriptComponent, add code to the dedicated entry points, declare ComponentRedirects, and then attach the components to Actor object's you want to modify.
+In script modding, you often want to extend existing in-game classes. You can do this using BmSDK's `ScriptComponent` API. These are similar to the game's built-in ActorComponents but allow for scripts to add their own custom behavior. Those work very similarly to actually "dynamically" extending the UClasses. It's important to note that only one instance of a given ScriptComponent type may be attached to the same Actor object. The workflow is as follows: You extend ScriptComponent, add code to the dedicated entry points, declare ComponentRedirects, and then attach the components to Actor object's you want to modify.
 
 ## Step 1: Extending ScriptComponent
 Before we can attach a script component, we must write it first. This is done by creating a class which extends `ScriptComponent` and has the `ScriptComponentAttribute`:
@@ -32,3 +32,24 @@ void ExperienceAwardedRedirect(int xp, int teethXp)
 }
 ```
 The following must be done for a ComponentRedirect to be valid: The method must be annotated with the `ComponentRedirectAttribute`. Do NOT use `RedirectAttribute`. As opposed to global redirects, the target type is inferred from the ScriptComponent's target type and must be omitted. The target UFunction must be an instance method (can't be static). Keep the original return type, parameter types, and parameter order. Method name, parameter names, and access modifier do not matter. Another big difference to global redirects is the fact that local ones do **NOT** have an _artificial self argument_. To access the object on which the method is called on, use `ScriptComponent.Owner`.
+
+## Step 4: Attaching the ScriptComponent
+There are two ways to attach a ScriptComponent: You may apply the component manually. Alternatively, you can let BmSDK attach it automatically to any object of the target type and optionally its children on spawn (after `PostBeginPlay()`). The latter is done by setting the `AutoAttach` and `AllowSubtypes` properties of `ScriptComponentAttribute`. AutoAttach defaults to false and AllowSubtypes defaults to true although it doesn't take effect if AutoAttach is disabled:
+```csharp
+[ScriptComponent(AutoAttach = true, AllowSubtypes = false)]
+// ScriptComponent declaration...
+```
+Note that this can kill performance if the component targets a very common type (like `Actor` itself) while also doing heavy operations.
+
+To manually work with ScriptComponents, you can use `HasScriptComponent()`, `AttachScriptComponent()`, `GetScriptComponent()`, and `DetachScriptComponent()` on Actor. It's recommended to use the generic functions. For example:
+```csharp
+// Toggle ExampleComponent
+if (Owner.HasScriptComponent<ExampleComponent>())
+{
+    Owner.DetachScriptComponent<ExampleComponent>();
+}
+else
+{
+    Owner.AttachScriptComponent<ExampleComponent>();
+}
+```
